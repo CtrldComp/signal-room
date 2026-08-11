@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal Room — instant industrial &amp; sci-fi ambience</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="scope"></canvas>
+
+  <div class="app" id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <span class="brand-name">SIGNAL ROOM</span>
+      </div>
+      <div class="clock" id="clock">00:00:00</div>
+    </header>
+
+    <!-- entry gate: browsers require a user gesture to start audio -->
+    <div class="gate" id="gate">
+      <p class="gate-eyebrow">Industrial &amp; Sci-Fi Ambience</p>
+      <h1>Engage the console<br>to begin.</h1>
+      <button class="btn-engage" id="engageBtn">▶ ENGAGE</button>
+      <p class="gate-hint">Headphones recommended. Audio starts on click.</p>
+    </div>
+
+    <main class="console" id="console" hidden>
+
+      <section class="panel scenes">
+        <h2>Scenes</h2>
+        <div class="scene-grid" id="sceneGrid"></div>
+      </section>
+
+      <section class="panel prompt">
+        <h2>Describe a scene</h2>
+        <form id="promptForm" class="prompt-row">
+          <input id="promptInput" type="text" autocomplete="off"
+                 placeholder="e.g. submarine after the alarm, empty server farm at night&hellip;">
+          <button type="submit">GENERATE</button>
+        </form>
+      </section>
+
+      <section class="panel mixer">
+        <h2>Mixer</h2>
+        <div class="sliders" id="sliders"></div>
+        <div class="master-row">
+          <label for="masterVol">MASTER</label>
+          <input type="range" id="masterVol" min="0" max="100" value="70">
+          <button class="btn-pause" id="pauseBtn">PAUSE</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <span id="sceneName">—</span>
+      <span class="sep">·</span>
+      <span>all sound generated live, nothing streamed or downloaded</span>
+    </footer>
+
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
